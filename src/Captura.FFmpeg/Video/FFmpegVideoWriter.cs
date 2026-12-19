@@ -34,7 +34,6 @@ namespace Captura.Models
             var argsBuilder = new FFmpegArgsBuilder();
 
             argsBuilder.AddInputPipe(videoPipeName)
-                .AddArg("-thread_queue_size 512")
                 .AddArg($"-framerate {Args.FrameRate}")
                 .SetFormat("rawvideo")
                 .AddArg("-pix_fmt rgb32")
@@ -63,7 +62,6 @@ namespace Captura.Models
                 var audioPipeName = GetPipeName();
 
                 argsBuilder.AddInputPipe(audioPipeName)
-                    .AddArg("-thread_queue_size 512")
                     .SetFormat("s16le")
                     .SetAudioCodec("pcm_s16le")
                     .SetAudioFrequency(Args.Frequency)
